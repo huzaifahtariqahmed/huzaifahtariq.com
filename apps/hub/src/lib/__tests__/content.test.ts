@@ -47,6 +47,13 @@ describe("getEntries", () => {
     writeFileSync(path.join(dir, "malformed.json"), "{not json");
     expect(() => getEntries(dir)).toThrowError(/malformed\.json/);
   });
+
+  it("throws when two entries share the same number", () => {
+    const dir = tempDir();
+    writeFileSync(path.join(dir, "a.json"), JSON.stringify({ ...valid, number: "01", title: "Development" }));
+    writeFileSync(path.join(dir, "b.json"), JSON.stringify({ ...valid, number: "01", title: "Photography" }));
+    expect(() => getEntries(dir)).toThrowError(/01/);
+  });
 });
 
 describe("getSite", () => {

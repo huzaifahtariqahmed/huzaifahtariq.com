@@ -42,6 +42,15 @@ export function getEntries(dir = path.join(process.cwd(), "content/entries")): I
     }
     return parsed.data;
   });
+
+  const seen = new Set<string>();
+  for (const entry of entries) {
+    if (seen.has(entry.number)) {
+      throw new Error(`Duplicate entry number "${entry.number}" in ${dir}`);
+    }
+    seen.add(entry.number);
+  }
+
   return entries.sort((a, b) => a.number.localeCompare(b.number));
 }
 

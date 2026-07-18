@@ -1,5 +1,5 @@
 import sharp from "sharp";
-import { mkdirSync } from "node:fs";
+import { existsSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const outDir = fileURLToPath(new URL("../content/images-src/", import.meta.url));
@@ -25,6 +25,11 @@ const specs = [
 ];
 
 for (const [name, from, to, label] of specs) {
-  await sharp(Buffer.from(gradient(from, to, label))).jpeg({ quality: 85 }).toFile(`${outDir}${name}.jpg`);
+  const dest = `${outDir}${name}.jpg`;
+  if (existsSync(dest)) {
+    console.log(`skipped ${name}.jpg (exists)`);
+    continue;
+  }
+  await sharp(Buffer.from(gradient(from, to, label))).jpeg({ quality: 85 }).toFile(dest);
   console.log(`wrote ${name}.jpg`);
 }

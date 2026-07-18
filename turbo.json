@@ -1,7 +1,8 @@
 {
   "$schema": "https://turbo.build/schema.json",
+  "globalDependencies": ["apps/*/content/**"],
   "tasks": {
-    "build": { "dependsOn": ["^build"], "outputs": ["out/**", ".next/**"] },
+    "build": { "dependsOn": ["^build"], "outputs": ["out/**", ".next/**", "!.next/cache/**"] },
     "dev": { "cache": false, "persistent": true },
     "test": { "dependsOn": [] }
   }

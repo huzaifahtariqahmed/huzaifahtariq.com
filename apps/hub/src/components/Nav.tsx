@@ -52,34 +52,37 @@ export function Nav({ entries }: { entries: IndexEntry[] }) {
   }, [open]);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-40 transition-all ${
-        scrolled ? "bg-bg/80 backdrop-blur-md border-b border-fg/10" : "bg-transparent"
-      }`}
-    >
-      <nav ref={barRef} className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <a href="#top" className="font-display text-xl tracking-tight">
-          Huzaifah Tariq
-        </a>
+    <>
+      <header
+        className={`fixed inset-x-0 top-0 z-40 transition-all ${
+          scrolled ? "bg-bg/80 backdrop-blur-md border-b border-fg/10" : "bg-transparent"
+        }`}
+      >
+        <nav ref={barRef} className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+          <a href="#top" className="font-display text-xl tracking-tight">
+            Huzaifah Tariq
+          </a>
 
-        <div className="hidden items-center gap-8 md:flex">
-          {entries.map((e) => (
-            <NavItem key={e.number} entry={e} />
-          ))}
-          <ThemeToggle />
-        </div>
+          <div className="hidden items-center gap-8 md:flex">
+            {entries.map((e) => (
+              <NavItem key={e.number} entry={e} />
+            ))}
+            <ThemeToggle />
+          </div>
 
-        <div className="flex items-center gap-3 md:hidden">
-          <ThemeToggle />
-          <button
-            aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => setOpen(!open)}
-            className="label text-fg"
-          >
-            {open ? "Close" : "Menu"}
-          </button>
-        </div>
-      </nav>
+          <div className="flex items-center gap-3 md:hidden">
+            <ThemeToggle />
+            <button
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              onClick={() => setOpen(!open)}
+              className="label text-fg"
+            >
+              {open ? "Close" : "Menu"}
+            </button>
+          </div>
+        </nav>
+      </header>
 
       <AnimatePresence>
         {open && (
@@ -97,6 +100,6 @@ export function Nav({ entries }: { entries: IndexEntry[] }) {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 }

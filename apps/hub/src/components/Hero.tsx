@@ -33,7 +33,7 @@ export function Hero({ site }: { site: SiteContent }) {
 
       <motion.figure
         initial={{ opacity: 0, y: reduce ? 0 : 24, rotate: reduce ? 0 : -1.5 }}
-        animate={{ opacity: 1, y: 0, rotate: -1.5 }}
+        animate={{ opacity: 1, y: 0, rotate: reduce ? 0 : -1.5 }}
         transition={{ delay: 0.5, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         className="relative mx-auto aspect-[3/4] w-64 border border-fg/15 p-2 md:w-full md:max-w-xs"
       >
