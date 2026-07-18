@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import type { IndexEntry } from "@/lib/content";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -28,6 +28,8 @@ function NavItem({ entry, big = false }: { entry: IndexEntry; big?: boolean }) {
 export function Nav({ entries }: { entries: IndexEntry[] }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [menuTop, setMenuTop] = useState(57);
+  const barRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -36,13 +38,26 @@ export function Nav({ entries }: { entries: IndexEntry[] }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (open) {
+      setMenuTop(barRef.current?.offsetHeight ?? 57);
+    }
+  }, [open]);
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-all ${
         scrolled ? "bg-bg/80 backdrop-blur-md border-b border-fg/10" : "bg-transparent"
       }`}
     >
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <nav ref={barRef} className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <a href="#top" className="font-display text-xl tracking-tight">
           Huzaifah Tariq
         </a>
@@ -73,7 +88,8 @@ export function Nav({ entries }: { entries: IndexEntry[] }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 top-[57px] z-30 flex flex-col gap-8 bg-bg px-6 py-12 md:hidden"
+            className="fixed inset-x-0 bottom-0 z-30 flex flex-col gap-8 bg-bg px-6 py-12 md:hidden"
+            style={{ top: menuTop }}
           >
             {entries.map((e) => (
               <NavItem key={e.number} entry={e} big />
