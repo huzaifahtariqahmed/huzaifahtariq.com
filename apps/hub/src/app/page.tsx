@@ -1,13 +1,15 @@
+import { Hero } from "@/components/Hero";
 import { Nav } from "@/components/Nav";
-import { getEntries } from "@/lib/content";
+import { getEntries, getSite } from "@/lib/content";
 
 export default function Home() {
   const entries = getEntries();
+  const site = getSite();
   return (
     <>
       <Nav entries={entries} />
-      <main id="top" className="h-[200vh] pt-32 px-6">
-        <h1 className="font-display text-6xl">Scroll to test nav blur</h1>
+      <main id="top">
+        <Hero site={site} />
       </main>
     </>
   );
