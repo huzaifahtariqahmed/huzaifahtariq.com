@@ -41,6 +41,12 @@ describe("getEntries", () => {
     writeFileSync(path.join(dir, "soon.json"), JSON.stringify({ ...valid, url: null, status: "live" }));
     expect(() => getEntries(dir)).toThrowError(/soon\.json/);
   });
+
+  it("throws with filename for invalid JSON syntax", () => {
+    const dir = tempDir();
+    writeFileSync(path.join(dir, "malformed.json"), "{not json");
+    expect(() => getEntries(dir)).toThrowError(/malformed\.json/);
+  });
 });
 
 describe("getSite", () => {
@@ -58,5 +64,28 @@ describe("getSite", () => {
       })
     );
     expect(getSite(file).name).toBe("Huzaifah Tariq");
+  });
+
+  it("throws with filename for invalid JSON syntax", () => {
+    const dir = tempDir();
+    const file = path.join(dir, "site.json");
+    writeFileSync(file, "{not json");
+    expect(() => getSite(file)).toThrowError(/site\.json/);
+  });
+
+  it("throws with real filename for schema-invalid custom site file", () => {
+    const dir = tempDir();
+    const file = path.join(dir, "custom-site.json");
+    writeFileSync(
+      file,
+      JSON.stringify({
+        name: "Test",
+        tagline: "Test",
+        about: "Test",
+        email: "invalid-email",
+        socials: [],
+      })
+    );
+    expect(() => getSite(file)).toThrowError(/custom-site\.json/);
   });
 });

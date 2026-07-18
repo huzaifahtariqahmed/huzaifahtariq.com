@@ -30,7 +30,13 @@ export type SiteContent = z.infer<typeof siteSchema>;
 export function getEntries(dir = path.join(process.cwd(), "content/entries")): IndexEntry[] {
   const files = readdirSync(dir).filter((f) => f.endsWith(".json"));
   const entries = files.map((file) => {
-    const parsed = entrySchema.safeParse(JSON.parse(readFileSync(path.join(dir, file), "utf8")));
+    let data;
+    try {
+      data = JSON.parse(readFileSync(path.join(dir, file), "utf8"));
+    } catch (err) {
+      throw new Error(`Invalid JSON in ${file}: ${err instanceof Error ? err.message : String(err)}`);
+    }
+    const parsed = entrySchema.safeParse(data);
     if (!parsed.success) {
       throw new Error(`Invalid index entry ${file}: ${parsed.error.message}`);
     }
@@ -40,9 +46,16 @@ export function getEntries(dir = path.join(process.cwd(), "content/entries")): I
 }
 
 export function getSite(file = path.join(process.cwd(), "content/site.json")): SiteContent {
-  const parsed = siteSchema.safeParse(JSON.parse(readFileSync(file, "utf8")));
+  const filename = path.basename(file);
+  let data;
+  try {
+    data = JSON.parse(readFileSync(file, "utf8"));
+  } catch (err) {
+    throw new Error(`Invalid JSON in ${filename}: ${err instanceof Error ? err.message : String(err)}`);
+  }
+  const parsed = siteSchema.safeParse(data);
   if (!parsed.success) {
-    throw new Error(`Invalid site.json: ${parsed.error.message}`);
+    throw new Error(`Invalid ${filename}: ${parsed.error.message}`);
   }
   return parsed.data;
 }
