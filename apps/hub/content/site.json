@@ -1,0 +1,12 @@
+{
+  "name": "Huzaifah Tariq",
+  "tagline": "Engineer, photographer, filmmaker, reader. I build things across disciplines.",
+  "about": "I'm a polymath at heart — I write software, shoot photographs, make films, and read widely. This site is the index of all of it: each entry below is a world of its own. Start anywhere.",
+  "email": "hello@huzaifahtariq.com",
+  "socials": [
+    { "label": "GitHub", "url": "https://github.com/huzaifahtariqahmed" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/huzaifahtariqahmed" },
+    { "label": "Instagram", "url": "https://www.instagram.com/huzaifahtariqahmed" },
+    { "label": "YouTube", "url": "https://www.youtube.com/@huzaifahtariqahmed" }
+  ]
+}
