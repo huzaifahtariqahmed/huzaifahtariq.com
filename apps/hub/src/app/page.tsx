@@ -1,12 +1,14 @@
-import { ThemeToggle } from "@/components/ThemeToggle";
+import { Nav } from "@/components/Nav";
+import { getEntries } from "@/lib/content";
 
 export default function Home() {
+  const entries = getEntries();
   return (
-    <main className="p-8 space-y-4">
-      <ThemeToggle />
-      <h1 className="font-display text-6xl">Huzaifah Tariq</h1>
-      <p className="label text-accent">The Index</p>
-      <p className="font-body">Body text on paper/night.</p>
-    </main>
+    <>
+      <Nav entries={entries} />
+      <main id="top" className="h-[200vh] pt-32 px-6">
+        <h1 className="font-display text-6xl">Scroll to test nav blur</h1>
+      </main>
+    </>
   );
 }
