@@ -12,7 +12,7 @@ Structural reference: https://quick-shallot-820603.framer.app (minimal editorial
 
 ## Architecture
 
-- **Monorepo** (Turborepo):
+- **Monorepo** (Turborepo), GitHub repo name: `huzaifahtariq.com`:
   - `apps/hub` — this site (huzaifahtariq.com)
   - `apps/code`, `apps/photo` — future subdomain sites, own specs
   - `packages/ui` — shared design tokens (colors, type scale, spacing); subdomains may flex their own visual identity beyond this baseline
