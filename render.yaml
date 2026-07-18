@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: huzaifahtariq-hub
+    runtime: static
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm exec turbo run build --filter=hub
+    staticPublishPath: apps/hub/out
+    autoDeploy: true
