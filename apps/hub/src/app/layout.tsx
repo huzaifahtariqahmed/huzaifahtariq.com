@@ -16,8 +16,17 @@ const archivo = Archivo({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://huzaifahtariq.com"),
   title: "Huzaifah Tariq",
-  description: "Engineer, photographer, filmmaker, reader.",
+  description:
+    "Engineer, photographer, filmmaker, reader. The index of everything I build across disciplines.",
+  openGraph: {
+    title: "Huzaifah Tariq",
+    description: "Engineer, photographer, filmmaker, reader. I build things across disciplines.",
+    url: "https://huzaifahtariq.com",
+    siteName: "Huzaifah Tariq",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
