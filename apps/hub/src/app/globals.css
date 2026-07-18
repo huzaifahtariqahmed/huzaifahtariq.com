@@ -1,2 +1,34 @@
 @import "tailwindcss";
 @import "@huzaifah/ui/tokens.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-accent: var(--accent);
+  --font-display: var(--font-fraunces);
+  --font-body: var(--font-archivo);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-bg text-fg font-body antialiased;
+    transition: background-color 300ms ease, color 300ms ease;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--bg);
+  }
+}
+
+@layer components {
+  .label {
+    @apply font-body uppercase;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+  }
+}

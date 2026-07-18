@@ -1,1 +1,22 @@
-/* Design tokens for all huzaifahtariq.com apps. Filled in Task 2. */
+/* Shared design tokens for huzaifahtariq.com apps.
+   Subdomain apps may extend/override beyond this baseline. */
+@theme {
+  --color-paper: #faf6ef;
+  --color-ink: #1a1712;
+  --color-night: #16130f;
+  --color-cream: #f2ead9;
+  --color-amber: #c4602a;
+  --color-amber-bright: #d97a3d;
+}
+
+:root {
+  --bg: var(--color-paper);
+  --fg: var(--color-ink);
+  --accent: var(--color-amber);
+}
+
+.dark {
+  --bg: var(--color-night);
+  --fg: var(--color-cream);
+  --accent: var(--color-amber-bright);
+}
