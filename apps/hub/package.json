@@ -4,7 +4,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "test": "vitest run"
+    "test": "vitest run",
+    "images": "node scripts/make-placeholders.mjs && node scripts/optimize-images.mjs"
   },
   "dependencies": {
     "@huzaifah/ui": "workspace:*",
