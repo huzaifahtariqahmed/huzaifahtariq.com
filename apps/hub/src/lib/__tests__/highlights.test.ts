@@ -36,4 +36,10 @@ describe("getHighlights", () => {
     writeItem(apps, "code", "bad.mdx", 'title: "No date"');
     expect(() => getHighlights(apps)).toThrowError(/bad\.mdx/);
   });
+
+  it("enforces strict ISO date format (YYYY-MM-DD)", () => {
+    const apps = makeApps();
+    writeItem(apps, "code", "bad-date.mdx", 'title: "Non-ISO date"\ndate: "May 1, 2026"\nurl: "https://code.huzaifahtariq.com/test"');
+    expect(() => getHighlights(apps)).toThrowError(/bad-date\.mdx/);
+  });
 });

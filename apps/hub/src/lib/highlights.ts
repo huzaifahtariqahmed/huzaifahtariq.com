@@ -6,7 +6,7 @@ import { z } from "zod";
 
 const fmSchema = z.object({
   title: z.string().min(1),
-  date: z.coerce.date(),
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "date must be YYYY-MM-DD"),
   url: z.string().url(),
 });
 
@@ -28,7 +28,7 @@ export function getHighlights(appsDir: string, limit = 6): Highlight[] {
       return {
         tag: TAGS[app] ?? app.toUpperCase(),
         title: parsed.data.title,
-        date: parsed.data.date.toISOString().slice(0, 10),
+        date: parsed.data.date,
         url: parsed.data.url,
       };
     });
