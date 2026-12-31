@@ -14,7 +14,9 @@ export default function Home() {
 
   return (
     <>
-      <Nav entries={entries} />
+      {/* Clone: Nav (client) must not share objects with IndexBands (server), or the
+          reference cycle in React's dev-only debug info hangs `next dev` (Next 15.5+). */}
+      <Nav entries={structuredClone(entries)} />
       <main id="top">
         <Hero site={site} />
         <IndexBands entries={entries} />
